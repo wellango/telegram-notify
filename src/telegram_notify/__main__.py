@@ -1,7 +1,7 @@
 """Test-ping CLI — the standard "is this bot wired correctly?" check.
 
     python -m telegram_notify "hello"
-    python -m telegram_notify --prefix NEWSBOT "hello"
+    python -m telegram_notify --prefix PERSONAL "hello"
 
 Credentials come from the environment via ``TelegramNotifier.from_env``.
 Exits non-zero (and prints why) if the send fails.
@@ -21,7 +21,7 @@ def main(argv=None):
     parser.add_argument(
         "--prefix",
         default="",
-        help="env-var prefix, e.g. NEWSBOT for NEWSBOT_TELEGRAM_BOT_TOKEN",
+        help="env-var prefix, e.g. PERSONAL for PERSONAL_TELEGRAM_BOT_TOKEN",
     )
     parser.add_argument(
         "--parse-mode",

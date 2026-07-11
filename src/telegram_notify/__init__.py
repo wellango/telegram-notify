@@ -47,9 +47,9 @@ class TelegramNotifier:
         ``TELEGRAM_CHAT_ID``. A ``prefix`` namespaces those names so two bots
         can share one environment without fighting over variable names::
 
-            from_env()            -> TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID
-            from_env("NEWSBOT")   -> NEWSBOT_TELEGRAM_BOT_TOKEN /
-                                     NEWSBOT_TELEGRAM_CHAT_ID
+            from_env()             -> TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID
+            from_env("PERSONAL")   -> PERSONAL_TELEGRAM_BOT_TOKEN /
+                                      PERSONAL_TELEGRAM_CHAT_ID
 
         Raises :class:`RuntimeError` naming every missing variable.
         """
