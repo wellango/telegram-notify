@@ -67,11 +67,11 @@ class FromEnvTests(unittest.TestCase):
 
     @mock.patch.dict(
         "os.environ",
-        {"NEWSBOT_TELEGRAM_BOT_TOKEN": "T2", "NEWSBOT_TELEGRAM_CHAT_ID": "C2"},
+        {"PERSONAL_TELEGRAM_BOT_TOKEN": "T2", "PERSONAL_TELEGRAM_CHAT_ID": "C2"},
         clear=True,
     )
     def test_from_env_prefixed_names(self):
-        notifier = TelegramNotifier.from_env(prefix="NEWSBOT")
+        notifier = TelegramNotifier.from_env(prefix="PERSONAL")
         self.assertEqual(notifier.token, "T2")
         self.assertEqual(notifier.chat_id, "C2")
 
@@ -100,8 +100,8 @@ class FromEnvTests(unittest.TestCase):
     @mock.patch.dict("os.environ", {"TELEGRAM_BOT_TOKEN": "T", "TELEGRAM_CHAT_ID": "C"}, clear=True)
     def test_from_env_prefix_missing_reports_prefixed_name(self):
         with self.assertRaises(RuntimeError) as ctx:
-            TelegramNotifier.from_env(prefix="NEWSBOT")
-        self.assertIn("NEWSBOT_TELEGRAM_BOT_TOKEN", str(ctx.exception))
+            TelegramNotifier.from_env(prefix="PERSONAL")
+        self.assertIn("PERSONAL_TELEGRAM_BOT_TOKEN", str(ctx.exception))
 
 
 class SplitMessageTests(unittest.TestCase):

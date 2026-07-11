@@ -40,7 +40,7 @@ environment without fighting over variable names:
 | Call | Token variable | Chat variable |
 |---|---|---|
 | `from_env()` | `TELEGRAM_BOT_TOKEN` | `TELEGRAM_CHAT_ID` |
-| `from_env("NEWSBOT")` | `NEWSBOT_TELEGRAM_BOT_TOKEN` | `NEWSBOT_TELEGRAM_CHAT_ID` |
+| `from_env("PERSONAL")` | `PERSONAL_TELEGRAM_BOT_TOKEN` | `PERSONAL_TELEGRAM_CHAT_ID` |
 
 It raises `RuntimeError` naming every missing variable.
 
@@ -66,8 +66,8 @@ The standard "is this new bot wired correctly?" check for every project:
 TELEGRAM_BOT_TOKEN=... TELEGRAM_CHAT_ID=... python -m telegram_notify "hello"
 
 # Namespaced bot:
-NEWSBOT_TELEGRAM_BOT_TOKEN=... NEWSBOT_TELEGRAM_CHAT_ID=... \
-  python -m telegram_notify --prefix NEWSBOT "hello"
+PERSONAL_TELEGRAM_BOT_TOKEN=... PERSONAL_TELEGRAM_CHAT_ID=... \
+  python -m telegram_notify --prefix PERSONAL "hello"
 ```
 
 It reads credentials via `from_env()`, sends the message, and exits non-zero
